@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pakistan Cricket Team Gallery</title>
+    <style>
+     
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f0f4f1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .gallery-container {
+        background: #ffffff;
+        width: 100%;
+        max-width: 600px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .gallery-header {
+        background-color: #006643; 
+        color: white;
+        padding: 15px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .image-box {
+        padding: 20px 20px 10px 20px;
+        height: 380px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #fcfcfc;
+      }
+
+      .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+        border-radius: 8px;
+        border: 3px solid #006643;
+      }
+
+      .controls {
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+      }
+
+      button {
+        flex: 1;
+        padding: 12px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      #prebtn {
+        background-color: #e0e0e0;
+        color: #333;
+      }
+
+      #prebtn:hover:not(:disabled) {
+        background-color: #d2d2d2;
+      }
+
+      #nextbtn {
+        background-color: #006643;
+        color: white;
+      }
+
+      #nextbtn:hover:not(:disabled) {
+        background-color: #004d32;
+      }
+
+      button:disabled {
+        background-color: #e8e8e8 !important;
+        color: #b5b5b5 !important;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      .status-counter {
+        padding-bottom: 20px;
+        color: #555;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gallery-container">
+      <div class="gallery-header">Pakistan Cricket Team Gallery</div>
+
+      <div class="image-box">
+        <img
+          id="galleryImage"
+          src="https://media.gettyimages.com/id/2263336494/photo/icc-mens-t20-world-cup-india-sri-lanka-2026.jpg?s=594x594&w=0&k=20&c=4KDgA0i_GZ9a38trfCEGfpMSN2UFeCBYIWXwMpSz9gQ="
+          alt="Pakistan Cricket Team"
+        />
+      </div>
+
+      <div class="controls">
+        <button id="prebtn" onclick="PreviousBtn()" disabled="true">
+          Previous
+        </button>
+        <button id="nextbtn" onclick="NextBtn()">Next</button>
+      </div>
+
+      <p class="status-counter"><span id="value">1</span> / 11  </p>
+    </div>
+
+    <script>
+      
+      var imageArray = [
+        "https://media.gettyimages.com/id/2263336494/photo/icc-mens-t20-world-cup-india-sri-lanka-2026.jpg?s=594x594&w=0&k=20&c=4KDgA0i_GZ9a38trfCEGfpMSN2UFeCBYIWXwMpSz9gQ=",
+        "https://media.gettyimages.com/id/2263439348/photo/icc-mens-t20-world-cup-india-sri-lanka-2026.jpg?s=2048x2048&w=gi&k=20&c=8K3ERBXe2X8QZHhS0ot-DBy0CM4Qy6V_U_X9_A-HnSc=",
+        "https://media.gettyimages.com/id/2256535186/photo/icc-u19-mens-cricket-world-cup-2026.jpg?s=2048x2048&w=gi&k=20&c=7PTHFhtJDH3fKCeWe4PMxUUjRsu2Es0KtZShtkbZTr0=",
+        "https://media.gettyimages.com/id/2242502419/photo/pakistan-v-south-africa-2nd-test-day-3.jpg?s=2048x2048&w=gi&k=20&c=qJmcoYdT6jXubSu6sCmhdEdMsQcrV7hP6U5aKYyu6-4=",
+        "https://media.gettyimages.com/id/2258435948/photo/pakistan-v-new-zealand-super-six-icc-u19-mens-cricket-world-cup-2026.jpg?s=2048x2048&w=gi&k=20&c=Wlo-kvwoW8p2ENaBEi-E6VoOHj0DamXxu7mEJ6DkNTo=",
+        "https://media.gettyimages.com/id/2263312585/photo/icc-mens-t20-world-cup-india-sri-lanka-2026.jpg?s=2048x2048&w=gi&k=20&c=i9w0SfIE7z4kEUOZobOfVM_RouQtIwN36Dzvu_eex3g=",
+        "https://media.gettyimages.com/id/2263439287/photo/icc-mens-t20-world-cup-india-sri-lanka-2026.jpg?s=2048x2048&w=gi&k=20&c=yGE8KJn54iVBWGk4PbdeiQg5Ou4Xd9rBiV_vQ_azlA8=",
+        "https://media.gettyimages.com/id/1964534745/photo/pakistan-v-new-zealand-icc-u19-mens-cricket-world-cup-south-africa-2024.jpg?s=2048x2048&w=gi&k=20&c=mNEtbrkWV_0hwPzmtyEvrR5xsLVagm-o_cRfwhsOwbE=",
+        "https://media.gettyimages.com/id/2262841848/photo/icc-mens-t20-world-cup-india-sri-lanka-2026.jpg?s=2048x2048&w=gi&k=20&c=MO5wRXZb9Og_VsFQIOQtydU-I6BGXvdZfRzRiPVs54E=",
+        "https://media.gettyimages.com/id/2242357923/photo/pakistan-v-south-africa-2nd-test-day-2.jpg?s=2048x2048&w=gi&k=20&c=_3agJ2Rll1pswtgE9rxF_WtrySBiyH3h4_erzg80XTU=",
+        "https://media.gettyimages.com/id/2156771508/photo/india-v-pakistan-icc-mens-t20-cricket-world-cup-west-indies-usa-2024.jpg?s=2048x2048&w=gi&k=20&c=U2S0X20tYOMZ1Xohpjv8UvAm7RWfOptBuMErLWUdbUc=",
+      ];
+
+      var image = document.getElementById("galleryImage");
+      var nextButton = document.getElementById("nextbtn");
+      var previousButton = document.getElementById("prebtn");
+      var val = document.getElementById("value");
+      var i = 0;
+
+        
+      val.innerHTML = i + 1;
+
+      function NextBtn() {
+        i = i + 1;
+        image.src = imageArray[i];
+        if (i == imageArray.length - 1) {
+          nextButton.disabled = true;
+        }
+        previousButton.disabled = false;
+        val.innerHTML = i + 1;
+      }
+
+      function PreviousBtn() {
+        i = i - 1;
+        image.src = imageArray[i];
+        nextButton.disabled = false;
+
+        if (i == 0) {
+          previousButton.disabled = true;
+        }
+        val.innerHTML = i + 1;
+      }
+    </script>
+  </body>
+</html>
